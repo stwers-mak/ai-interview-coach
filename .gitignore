@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Virtual environments, caches and build output
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+*.egg-info/
+
+# Local databases, recordings, logs, screenshots and QA artifacts
+data/
+*_profile/
+_ui_debug.mjs
+
+# Raw demo recording assets and local-only build sources (large / machine specific)
+docs/demo/
+scripts/capture_demo_assets.mjs
+scripts/demo_beats.json
+scripts/demo_tts.ps1
+scripts/render_demo.py
+
+# Generated benchmark output (code lives in benchmarks/)
+docs/benchmark/
+
+# Outdated UI smoke script; active backend/API tests live in tests/
+tests_ui/
+
+# Only curated screenshots are part of the repository
+docs/screenshots/*
+!docs/screenshots/final-home-desktop.png
+!docs/screenshots/final-room-desktop.png
+!docs/screenshots/final-room-followup-desktop.png
+!docs/screenshots/final-report-desktop.png
+!docs/screenshots/final-report-path-desktop.png
+!docs/screenshots/nonanswer-report-reference-desktop.png
+!docs/screenshots/final-home-mobile.png
+!docs/screenshots/final-room-mobile.png
+!docs/screenshots/final-report-mobile.png
+
+# Local preview renders (the built page and its editable sources are tracked)
+docs/showcase/预览-*.png

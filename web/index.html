@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="追问 · AI 面试训练室：贴入真实岗位与经历，经历一场会追问的模拟面试，获得有原话依据的复盘。">
+  <meta name="theme-color" content="#F3ECDF">
+  <title>追问 · AI 面试训练室</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" data-nav="home" aria-label="追问 · 返回准备台">
+      <span class="brand-seal" aria-hidden="true">问</span>
+      <span class="brand-text"><strong>追问</strong><small>AI 面试训练室</small></span>
+    </a>
+    <div class="header-right">
+      <button class="provider-pill" id="provider-pill" type="button" title="查看当前练习模式">
+        <span class="provider-dot" aria-hidden="true"></span>
+        <span id="provider-text">正在连接…</span>
+      </button>
+      <button class="header-link" id="nav-desk" type="button">准备台</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============================ HOME ============================ -->
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <div class="home-hero">
+        <div class="hero-copy-wrap">
+          <p class="eyebrow"><span>INTERVIEW PRACTICE</span><i aria-hidden="true"></i><span>真实岗位 · 真实材料</span></p>
+          <h1 id="home-title">把面试，<br>练成一次<span class="accent">真正的对话。</span></h1>
+          <p class="hero-lead">不背完美答案。贴入岗位与经历，让面试官顺着你的回答继续追问；在证据不足处停一下，结束后把每个短板连同原话一起还给你。</p>
+          <dl class="hero-facts">
+            <div><dt><b>5</b><span>道主问题</span></dt><dd>从自述到场景</dd></div>
+            <div><dt><b>1–2</b><span>层追问</span></dt><dd>顺着回答往深处问</dd></div>
+            <div><dt><b>4</b><span>维复盘</span></dt><dd>每条反馈有原话依据</dd></div>
+            <div><dt><b>0</b><span>句编造</span></dt><dd>缺数据就留空给你补</dd></div>
+          </dl>
+        </div>
+        <aside class="hero-note" aria-label="练习室手记">
+          <div class="note-tab">练习室手记 · 01</div>
+          <p class="note-quote">“答得上来，<br>不等于讲得清楚。”</p>
+          <p class="note-body">这里不为流利鼓掌。每一次追问，都只为一件事：这个结论，是不是你真的做过、真的验证过。</p>
+          <div class="note-sign">面试不是表演，是把做过的事讲明白。</div>
+        </aside>
+      </div>
+
+      <section class="desk-section" aria-labelledby="desk-title">
+        <div class="section-heading">
+          <span class="section-index">01</span>
+          <div>
+            <p class="eyebrow">PREPARATION DESK</p>
+            <h2 id="desk-title">今天，练哪一个岗位？</h2>
+          </div>
+          <p class="section-desc">不需要写漂亮简历。目标岗位的 JD、你真实做过的事，越具体，追问越有价值。</p>
+        </div>
+
+        <div class="desk-grid">
+          <div class="desk-card">
+            <div class="sample-strip">
+              <div class="sample-strip-label"><span class="mini-star" aria-hidden="true">✦</span>第一次来？先用一份示例材料试试手</div>
+              <div class="sample-buttons" id="sample-buttons" role="group" aria-label="选择示范材料"></div>
+            </div>
+
+            <form id="setup-form" novalidate>
+              <div class="field-grid">
+                <div class="field">
+                  <div class="field-top">
+                    <label for="jd-input">目标岗位 JD <span class="required">*</span></label>
+                    <span class="field-counter" id="jd-count">0 / 8,000</span>
+                  </div>
+                  <textarea id="jd-input" name="jd" rows="8" maxlength="8000" placeholder="把目标岗位的职责与要求贴进来。&#10;&#10;例如：负责 AI Agent 应用开发，熟悉 Python、RAG、工具调用与评测……" required></textarea>
+                  <p class="field-hint">至少 30 字 · 越贴近你真正要投的岗位越好</p>
+                </div>
+                <div class="field">
+                  <div class="field-top">
+                    <label for="resume-input">你的经历 / 简历要点 <span class="required">*</span></label>
+                    <span class="field-counter" id="resume-count">0 / 8,000</span>
+                  </div>
+                  <textarea id="resume-input" name="resume" rows="8" maxlength="8000" placeholder="只写你真正做过的：项目、你的动作、技术选择、结果与数字。&#10;&#10;没有数据也可以如实写“还未做量化验证”，不要编。&#10;面试官会从这些材料里找切入点。" required></textarea>
+                  <p class="field-hint">至少 30 字 · 只写真实经历，没有的指标不用硬凑</p>
+                </div>
+              </div>
+              <div class="form-error" id="setup-error" role="alert" hidden></div>
+              <div class="setup-actions">
+                <p class="setup-note"><span class="seal-mark" aria-hidden="true">真</span>对话只保存在这台设备，下一次打开还能接着练。</p>
+                <button class="btn btn-primary btn-large" id="start-btn" type="submit">
+                  <span id="start-btn-text">开始模拟面试</span><span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="desk-aside">
+            <div class="aside-block">
+              <p class="eyebrow">HOW IT WORKS</p>
+              <h3>一场面试，三个段落</h3>
+              <ol class="steps-list">
+                <li><span class="step-no">01</span><div><b>准备</b><p>先读懂岗位，再读懂你。提炼本轮优先考察的方向。</p></div></li>
+                <li><span class="step-no">02</span><div><b>追问</b><p>5 道主问题，回答空泛或缺少个人动作时，面试官会继续问一层。</p></div></li>
+                <li><span class="step-no">03</span><div><b>复盘</b><p>给出四维反馈、回答里的原话、每题更清楚的表达方式，以及下一步怎么练。</p></div></li>
+              </ol>
+            </div>
+            <div class="aside-block quota-block">
+              <div class="quota-head"><span>今日 AI 练习</span><b id="quota-text">— / —</b></div>
+              <div class="quota-bar"><i id="quota-fill" style="width:0%"></i></div>
+              <p id="quota-note">正在读取…</p>
+            </div>
+            <div class="aside-block small-note">
+              <b>怎么练更有效</b>
+              <p>围绕一个真实做过的项目，讲清当时卡在哪、你做了哪个决定、结果怎样。题目会顺着你的材料展开，不用背标准答案。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading compact">
+          <span class="section-index">02</span>
+          <div>
+            <p class="eyebrow">PRACTICE LOG</p>
+            <h2 id="history-title">练习记录</h2>
+          </div>
+          <p class="section-desc">每一次回答、追问和复盘都留在这里，方便你回来接着练。</p>
+        </div>
+        <div class="history-list" id="history-list" aria-live="polite">
+          <div class="empty-state">还没有练习记录。先完成一次准备，开始第一场。</div>
+        </div>
+        <div class="history-more-wrap" id="history-more-wrap" hidden>
+          <button class="btn btn-ghost history-more" id="history-more" type="button" hidden>加载更早的记录</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================ ROOM ============================ -->
+    <section id="view-room" class="view" aria-labelledby="room-role" hidden>
+      <div class="room-topline">
+        <button class="back-link" id="room-back" type="button"><span aria-hidden="true">←</span> 回到准备台</button>
+        <div class="room-status-pill" id="room-status-pill"><span class="status-dot"></span><span id="room-status-text">准备中</span></div>
+      </div>
+
+      <div class="room-head">
+        <div class="room-title-wrap">
+          <p class="eyebrow">INTERVIEW ROOM</p>
+          <h1 id="room-role">正在准备你的面试…</h1>
+          <p class="room-sub" id="room-sub">面试官正在拆解岗位要求与你的经历亮点。</p>
+        </div>
+        <div class="room-progress">
+          <div class="progress-label"><span id="progress-stage">准备中</span><b id="progress-count">0 / 5</b></div>
+          <div class="progress-track" id="progress-track" role="progressbar" aria-label="主问题进度" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i id="progress-fill"></i></div>
+          <p id="progress-note">每个主问题最多追问一次，把一件事讲透比答得多更重要。</p>
+        </div>
+      </div>
+
+      <div class="room-grid">
+        <section class="chat-panel" aria-label="模拟面试对话">
+          <header class="panel-head">
+            <div class="panel-title"><span class="live-dot" aria-hidden="true"></span><span>面试对话</span></div>
+            <span class="panel-meta" id="room-model-meta"></span>
+          </header>
+          <div id="message-list" class="message-list" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+          <div class="room-error" id="room-error" role="alert" hidden></div>
+
+          <div class="composer" id="composer">
+            <div class="composer-waiting" id="composer-waiting">
+              <span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="composer-waiting-text">面试官正在准备第一个问题…</span>
+            </div>
+
+            <div class="answer-area" id="answer-area" hidden>
+              <label for="answer-input">你的回答</label>
+              <textarea id="answer-input" rows="5" maxlength="4000" placeholder="像面对面一样说：先给结论，再讲你亲手做的事、当时的取舍和可验证的结果。&#10;没有数据的部分如实说明，不要编。"></textarea>
+              <div class="composer-meta">
+                <span id="answer-count">0 / 4,000</span>
+                <span class="composer-tip">Ctrl / ⌘ + Enter 提交</span>
+              </div>
+              <div class="composer-error" id="answer-error" role="alert" hidden></div>
+              <div class="composer-actions">
+                <div class="composer-secondary">
+                  <button class="btn btn-text" id="btn-skip" type="button">这题先跳过</button>
+                  <span class="action-divider" aria-hidden="true"></span>
+                  <button class="btn btn-text muted" id="btn-finish" type="button">提前结束</button>
+                </div>
+                <button class="btn btn-primary" id="btn-send" type="button">提交回答 <span class="btn-arrow" aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <div class="completed-actions" id="completed-actions" hidden>
+              <p><span class="seal-mark forest" aria-hidden="true">成</span>本轮面试已完成，复盘报告已生成。</p>
+              <div>
+                <button class="btn btn-ghost" id="btn-room-home" type="button">回到准备台</button>
+                <button class="btn btn-primary" id="btn-open-report" type="button">查看复盘报告 <span class="btn-arrow" aria-hidden="true">→</span></button>
+              </div>
+            </div>
+
+            <div class="failed-actions" id="failed-actions" hidden>
+              <p id="failed-message">本轮处理出现错误。</p>
+              <div>
+                <button class="btn btn-ghost" id="btn-failed-home" type="button">回到准备台</button>
+                <button class="btn btn-primary" id="btn-failed-retry" type="button">重新准备一轮</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="inspector" aria-label="答题小提示">
+          <header class="inspector-head">
+            <div>
+              <p class="eyebrow">ANSWER COMPANION</p>
+              <h2>这一题，怎样答更清楚</h2>
+            </div>
+            <span class="inspector-tag">小提示</span>
+          </header>
+
+          <ol class="steps-list room-tips">
+            <li><span class="step-no">01</span><div><b>先说结论</b><p>一句话回答“我做了什么、结果如何”，再展开过程，别让对方猜重点。</p></div></li>
+            <li><span class="step-no">02</span><div><b>多讲“我”，少讲“我们”</b><p>说清哪部分由你独立完成，哪部分由你推动或协调，边界越具体越可信。</p></div></li>
+            <li><span class="step-no">03</span><div><b>用事实接住追问</b><p>讲一个当时的具体动作或取舍。手头没有统计结果，就说明你观察到了什么、怎么验证的。</p></div></li>
+            <li><span class="step-no">04</span><div><b>不会的地方别硬编</b><p>坦白“这部分还没验证”，再说你目前的理解和下一步会怎么补，比一个漂亮但空的答案更稳。</p></div></li>
+          </ol>
+
+          <div class="inspector-privacy">
+            <span class="privacy-lock" aria-hidden="true">◇</span>
+            <div><b>答得短一点也没关系</b><p>一次讲清一件事就好。如果回答还缺关键细节，面试官会顺着再问一层；每题最多追问一次。</p></div>
+          </div>
+
+          <!-- Kept out of the visible UI so existing room state hooks remain harmless. -->
+          <div hidden aria-hidden="true">
+            <div class="agent-roster">
+              <div class="agent-chip" data-agent="analyst"></div>
+              <div class="agent-chip" data-agent="interviewer"></div>
+              <div class="agent-chip" data-agent="evaluator"></div>
+              <div class="agent-chip" data-agent="coach"></div>
+            </div>
+            <section id="adaptive-panel" class="adaptive-panel" hidden></section>
+            <div id="trace-list" class="trace-list"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================ REPORT ============================ -->
+    <section id="view-report" class="view" aria-labelledby="report-role" hidden>
+      <div class="report-topbar">
+        <button class="back-link" id="report-back" type="button"><span aria-hidden="true">←</span> 回到准备台</button>
+        <div class="report-actions">
+          <button class="btn btn-ghost btn-small" id="btn-copy-md" type="button">复制 Markdown 复盘</button>
+          <button class="btn btn-ghost btn-small" id="btn-print" type="button">打印 / 存为 PDF</button>
+        </div>
+      </div>
+      <div id="report-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><span class="footer-brand">追问</span><span>AI 面试训练室</span><i></i><span>把每一次“大概吧”，追问到具体。</span></div>
+    <small>本地优先 · 对话只存本机 · 随时回来接着练</small>
+  </footer>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <div class="dialog-mark" id="dialog-mark">?</div>
+      <h2 id="dialog-title">确认操作</h2>
+      <p id="dialog-text"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" value="cancel" type="submit">再想想</button>
+        <button class="btn btn-primary" id="dialog-confirm" value="ok" type="submit">确认</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><div class="noscript">这个训练室需要 JavaScript 才能运行。请在浏览器中启用后刷新。</div></noscript>
+</body>
+</html>

@@ -46,7 +46,7 @@
 环境：Windows 10/11、Python 3.11（`py -3.11` 可用）。
 
 ```powershell
-git clone <你的仓库地址> ai-interview-coach
+git clone https://github.com/stwers-mak/ai-interview-coach.git
 cd ai-interview-coach
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -145,4 +145,4 @@ python docs\showcase\build_showcase.py
 
 ## 许可
 
-当前仓库暂未附带 LICENSE 文件，默认保留全部权利。若以后决定公开复用或分发，再补充明确的开源许可证。
+本项目采用 [MIT License](LICENSE)。转载请注明或保留原始版权声明。
